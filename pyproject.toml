@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=77.0.3", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "rld-magi2-turbo"
+version = "0.3.0"
+description = "Zero-training Blackwell SM120 Triton kernels, dynamic routing schedule, and GPU RIFE pipeline for single-GPU MAGI-2 (482B) inference."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [
+    { name = "RLD Research (RLD TECHNOLOGIES LLC)", email = "contact@rldgo.com" },
+]
+keywords = ["magi-2", "moe", "triton", "blackwell", "sm120", "video-generation", "inference"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Developers",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "torch>=2.4.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+cuda = [
+    "triton>=3.2.0",
+    "comfy-kitchen>=0.2.45",
+]
+dev = [
+    "pytest>=8.0.0",
+    "matplotlib>=3.8.0",
+]
+
+[project.scripts]
+rld-magi2-patch = "rld_magi2_turbo.apply:main"
+
+[project.urls]
+Homepage = "https://rldgo.com"
+Repository = "https://github.com/rld-research/rld-magi2-turbo"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["rld_magi2_turbo*"]
+
+[tool.setuptools.package-data]
+"rld_magi2_turbo" = ["presets/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
