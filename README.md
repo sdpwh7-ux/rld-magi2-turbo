@@ -55,7 +55,7 @@ In the earlier turbo review, 5/5 source clips and 4/5 interpolated exports passe
 
 ## Install and patch
 
-Use the Python environment running [MAGI-2-ComfyUI](https://github.com/Alissonerdx/MAGI-2-ComfyUI) at commit `4fe39197dec399989f9baae381868495d6822dd1`. Install CUDA-enabled PyTorch, FFmpeg with NVENC and ffprobe. The trials used PyTorch `2.14.1+cu130`, Triton `3.8.0` and comfy-kitchen `0.2.45`. From this checkout run
+Use the Python environment running [MAGI-2-ComfyUI](https://github.com/alisson-anjos/MAGI-2-ComfyUI) at commit `4fe39197dec399989f9baae381868495d6822dd1`. Install CUDA-enabled PyTorch, FFmpeg with NVENC and ffprobe. The trials used PyTorch `2.14.1+cu130`, Triton `3.8.0` and comfy-kitchen `0.2.45`. From this checkout run
 
 ```sh
 python -m pip install -e '.[cuda]'
